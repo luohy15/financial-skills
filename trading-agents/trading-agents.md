@@ -2,6 +2,8 @@
 
 Run the complete TradingAgents workflow for comprehensive stock analysis.
 
+> Based on [TradingAgents](https://github.com/TauricResearch/TradingAgents)
+
 ## Full Workflow
 
 ```
