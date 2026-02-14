@@ -10,7 +10,7 @@ Multi-agent stock analysis workflow for agents.
 ## Installation
 
 ```bash
-npx skills add luohy15/financial-skills
+npx skills add luohy15/financial-skills  # select alphavantage & trading-agents
 ```
 
 Set your Alpha Vantage API key ([get free key](https://www.alphavantage.co/support/#api-key)):
