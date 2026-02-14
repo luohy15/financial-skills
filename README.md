@@ -1,6 +1,11 @@
 # Financial Skills
 
-Multi-agent stock analysis workflow for Claude Code.
+Multi-agent stock analysis workflow for agents.
+
+## Requirements
+
+- Any agent supporting the [Agent Skills specification](https://agentskills.io/specification) (Claude Code CLI recommended)
+- Alpha Vantage API key (for market data)
 
 ## Installation
 
@@ -8,10 +13,24 @@ Multi-agent stock analysis workflow for Claude Code.
 npx skills add luohy15/financial-skills
 ```
 
+Set your Alpha Vantage API key ([get free key](https://www.alphavantage.co/support/#api-key)):
+```bash
+# Option 1: Add to .env file in running directory
+echo "ALPHAVANTAGE_API_KEY=your_api_key_here" >> .env
+
+# Option 2: Export as environment variable
+export ALPHAVANTAGE_API_KEY=your_api_key_here
+```
+
 ## Usage
 
 ```bash
-# Full workflow
+# Alpha Vantage data queries
+/alphavantage AAPL daily prices
+/alphavantage NVDA company overview
+/alphavantage TIME_SERIES_DAILY symbol=TSLA
+
+# Trading agents - full workflow
 /trading-agents NVDA
 
 # Specific phase
@@ -21,7 +40,13 @@ npx skills add luohy15/financial-skills
 /trading-agents TSLA news-analyst
 ```
 
-## Workflow
+## Skills
+
+### alphavantage
+
+Direct data queries: stock prices, fundamentals, technicals, news, crypto, forex, commodities, economic indicators.
+
+### trading-agents
 
 ```
 Analysis (parallel) → Research Debate → Trading → Risk Analysis
@@ -29,8 +54,6 @@ Analysis (parallel) → Research Debate → Trading → Risk Analysis
  4 analysts            bull/bear       trader      3 risk views
                         debate        proposal     → final decision
 ```
-
-## Skills
 
 | Phase | Skills |
 |-------|--------|
@@ -42,21 +65,6 @@ Analysis (parallel) → Research Debate → Trading → Risk Analysis
 ## Output
 
 Reports saved to `report/<TICKER>/<DATE>/<RANK>/`
-
-## Requirements
-
-- Claude Code CLI
-- Alpha Vantage API key (for market data)
-
-## Setup
-
-Configure Alpha Vantage MCP server:
-
-```bash
-claude mcp add -t http finance "https://mcp.alphavantage.co/mcp?apikey=YOUR_API_KEY"
-```
-
-Get your free API key at [alphavantage.co](https://www.alphavantage.co/support/#api-key)
 
 ## Credits
 
